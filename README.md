@@ -16,7 +16,7 @@ FRUITVERSE is a browser-based fruit-slicing adventure built with Next.js, React,
 ## Features
 
 - Five themed worlds with 15 regular levels in each world
-- Candy Crush-style level maps with accessible, numbered nodes
+- Style level maps with accessible, numbered nodes
 - Bonus maps after every 10 regular levels
 - Level targets, lives, accuracy, combos, stars, and match ratings
 - Daily Blitz, Endless Run, and ordinary level challenges
