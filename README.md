@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-```markdown
-# 🍉 FRUITVERSE
-
-A browser-based arcade game built with vanilla HTML5, CSS3, and JavaScript by **Team QWERTY**.
-
 ## 🎮 About the Game
 
 **FRUITVERSE** is an interactive web game where players slice, catch, or merge fruits to rack up high scores while avoiding hazards. Built with pure web technologies and zero external dependencies, it runs smoothly in any modern desktop or mobile browser.
