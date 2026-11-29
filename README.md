@@ -119,7 +119,7 @@ FRUITVERSE uses client-side demo currencies only:
 - Diamonds can be exchanged for coins through virtual exchange packs.
 - Cosmetics and power-ups can be purchased with coins or diamonds.
 
-The wallet, purchases, top-ups, and transaction history are all stored in browser `localStorage`. Demo diamond packs display prices for UI purposes but do not perform any payment or contact a payment provider.
+The wallet, purchases, top-ups, and transaction history are all stored in browser `localStorage`. Demo diamond packs display prices for UI purposes.
 
 > **Virtual economy notice:** Coins and diamonds have no cash value and are not tamper-resistant. This project does not process payments or generate revenue. A real-money system would require server-side accounts, an authenticated and audited ledger, payment-provider webhooks, idempotent fulfillment, fraud controls, and relevant platform/legal review.
 
@@ -195,28 +195,10 @@ npm run build
 npm start
 ```
 
+### 🚀 Live Demo
+**[Play Fruit-Smasher Live]((https://fruit-smasher-three.vercel.app/))**
+
 The production server listens on port `3000` by default. HTTPS is recommended when deploying to a public host.
-
-## Testing
-
-```powershell
-npm test
-npm run build
-npm audit
-```
-
-The test suite covers:
-
-- Bonus-map milestones and level unlock sequencing
-- Level stars and match ratings
-- Nova area-blast targeting
-- Domino chains and bomb exclusion
-- Wallet rewards and limits
-- Coin and diamond exchanges
-- Shop affordability and diamond-only purchases
-- Legacy profile migration
-- Dashboard and map integration
-- Fruit discovery and juice-splash behavior
 
 ## Maintenance Notes
 
