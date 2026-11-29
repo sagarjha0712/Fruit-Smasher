@@ -196,7 +196,7 @@ npm start
 ```
 
 ### 🚀 Live Demo
-**[Play Fruit-Smasher Live]((https://fruit-smasher-three.vercel.app/))**
+**[Play Fruit-Smasher Live](https://fruit-smasher-three.vercel.app/)**
 
 The production server listens on port `3000` by default. HTTPS is recommended when deploying to a public host.
 
