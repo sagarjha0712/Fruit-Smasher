@@ -1,8 +1,175 @@
 # FRUITVERSE
 
-FRUITVERSE is a browser-based fruit-slicing arcade game. The production app uses
-the Next.js App Router and React while preserving the original game screens,
-visual styles, canvas gameplay, progression, profiles, shop, and Fruitdex.
+FRUITVERSE is a browser-based fruit-slicing adventure built with Next.js, React, and the Canvas API. Slice fruit, activate special abilities, discover 16 botanical fruits, complete 75 regular levels across five worlds, and build a persistent explorer profile.
+
+## Team
+
+**Team Name:** QWERTY
+
+**Team Members**
+
+- Sagar Kumar Jha
+- Mohammad Suleman Kazi
+- Vishal Mourya
+- Raj Jaiswal
+
+## Features
+
+- Five themed worlds with 15 regular levels in each world
+- Candy Crush-style level maps with accessible, numbered nodes
+- Bonus maps after every 10 regular levels
+- Level targets, lives, accuracy, combos, stars, and match ratings
+- Daily Blitz, Endless Run, and ordinary level challenges
+- 16-fruit Fruitdex with botanical facts, origin, season, vitamins, and minerals
+- Explorer profiles, achievements, inventory, and cosmetic shop
+- Virtual coin and diamond wallet with exchange packs and transaction history
+- Rare diamond fruit, random match rewards, and bonus-map rewards
+- Canvas particles, juice splashes, combo calls, audio, and special-fruit effects
+- Responsive desktop and mobile interfaces with fullscreen and rotate prompts for mobile gameplay
+- Persistent browser-only progress with no account or database service
+
+## Special Mechanism
+
+FRUITVERSE uses a combination of special-fruit abilities and bomb-safe chain reactions.
+
+### Special fruits
+
+Special fruits appear periodically during a match and have a limited visual aura:
+
+| Fruit | Mechanism |
+| --- | --- |
+| Golden | Awards a bonus and creates a gold visual burst |
+| Fire | Enables 2x score for a limited time |
+| Ice | Activates a time-freeze effect for a limited time |
+| Rainbow | Randomly awards bonus points or XP |
+| Magic | Randomly grants double score, magnet, or an expanded combo window |
+| World | Awards bonus XP |
+| Nova | Releases a large circular blast that slices nearby fruit |
+
+Nova blasts are calculated from the Nova fruit's position and radius. The blast selects nearby unsliced fruit within the area, but explicitly excludes bombs and already-sliced targets.
+
+### Domino chain reaction
+
+Regular and special fruit slices have a chance to trigger a short, delayed **Domino** chain. The mechanism:
+
+1. Finds the nearest eligible fruit targets around the sliced fruit.
+2. Limits the chain to up to three targets.
+3. Processes targets with a short delay between slices.
+4. Continually excludes bombs, already-sliced fruit, and queued targets.
+
+The chain produces colorful shockwaves and sliced fruit effects without allowing bombs to enter the reaction.
+
+### Combo and rating mechanism
+
+Sliced fruit increases the combo counter. Higher combinations provide a score multiplier, with larger combinations recording milestone achievements. The match rating combines:
+
+- Target completion
+- Score performance
+- Accuracy
+- Highest combo
+- Combo sequences
+- Fruit slicing success
+- Missed fruit
+- Special-fruit slices
+- Win or Endless mode behavior
+
+Level stars independently combine target score, accuracy, remaining lives, and highest combo.
+
+## Game Modes
+
+### World levels
+
+Each world has a themed map and 15 regular levels. The first regular level is available immediately. Later levels unlock after the previous level is cleared. If a bonus map is placed after a completed level, the bonus map must also be cleared before the next regular level opens.
+
+Cleared world maps remain replayable from the World dashboard.
+
+### Bonus maps
+
+A bonus map unlocks after every set of 10 regular levels. Its first clear grants a one-time virtual coin reward. Bonus maps have enhanced diamond-fruit spawn chances and rewards.
+
+### Daily Blitz
+
+Daily Blitz provides a rotating score and time objective. Each profile can complete the active objective once per UTC day. A countdown shows the time remaining until the next reset.
+
+### Endless Run
+
+Endless Run has no timer or final level. It continues through fruit waves until lives run out. Missed fruit does not cost lives in Endless mode, but bombs do. Last-run and personal-best scores are stored separately from level records.
+
+## Worlds
+
+| World | Theme | Fruit examples |
+| --- | --- | --- |
+| Tropical Paradise | Tropical island and ocean | Mango, pineapple, coconut, banana, watermelon, peach |
+| Berry Kingdom | Purple berry forest | Strawberry, blueberry, pomegranate, dragonfruit, apple, grapes |
+| Citrus Valley | Sunlit citrus orchards | Orange, kiwi, starfruit, mango, apple |
+| Frozen Gardens | Arctic garden and aurora | Blueberry, kiwi, dragonfruit, apple, pomegranate |
+| Mystic Orchard | Enchanted cosmic orchard | Passion fruit, starfruit, dragonfruit, pomegranate, mango |
+
+The five SVG world backdrops are stored in `public/worlds/`.
+
+## Virtual Economy
+
+FRUITVERSE uses client-side demo currencies only:
+
+- Regular match completion awards 5–25 coins.
+- A one-time first win on a bonus map awards 30–45 coins.
+- Diamond fruit grants one diamond in regular maps and two diamonds in bonus maps.
+- Regular maps cap diamond-fruit spawns at two per game.
+- Bonus maps cap them at four per game.
+- Diamonds can be exchanged for coins through virtual exchange packs.
+- Cosmetics and power-ups can be purchased with coins or diamonds.
+
+The wallet, purchases, top-ups, and transaction history are all stored in browser `localStorage`. Demo diamond packs display prices for UI purposes but do not perform any payment or contact a payment provider.
+
+> **Virtual economy notice:** Coins and diamonds have no cash value and are not tamper-resistant. This project does not process payments or generate revenue. A real-money system would require server-side accounts, an authenticated and audited ledger, payment-provider webhooks, idempotent fulfillment, fraud controls, and relevant platform/legal review.
+
+## Technology
+
+- Next.js App Router
+- React 19
+- HTML Canvas
+- Web Audio API
+- JavaScript ES modules
+- Browser `localStorage`
+- Next.js server for development and production hosting
+- Node.js built-in test runner
+
+## Project Structure
+
+| Path | Responsibility |
+| --- | --- |
+| `app/page.js` | Root page composition |
+| `app/layout.js` | Document metadata and global application stylesheet |
+| `app/game-ui.jsx` | React screens, navigation, dashboards, modals, and gameplay HUD |
+| `app/game-runtime.jsx` | Client lifecycle bridge that loads the browser engine |
+| `app/game-engine.js` | Canvas rendering, input, fruit spawning, scoring, audio, worlds, and game state |
+| `app/area-blast.mjs` | Nova blast target selection |
+| `app/domino.mjs` | Bomb-safe domino-chain target selection |
+| `app/progression.mjs` | Bonus milestones, level unlock rules, and level stars |
+| `app/rating.mjs` | Dynamic match-rating calculation |
+| `app/wallet.mjs` | Rewards, exchanges, shop purchases, and wallet ledger |
+| `app/globals.css` | Application and responsive interface styles |
+| `public/worlds/` | Five illustrated SVG world backgrounds |
+| `app/legacy-game.js/route.js` | Compatibility route exposing the app-local engine |
+| `tests/` | Unit and integration tests |
+| `index.html` | Legacy standalone reference page; the active Next.js interface is in `app/` |
+
+## Storage
+
+FRUITVERSE stores profile data in `localStorage` under the key `fruitverse_save_v2`.
+
+Stored information includes:
+
+- Profiles and player settings
+- Coins and diamonds
+- Cleared levels and unlocked worlds
+- Level stars and Endless records
+- Achievements and inventory
+- Discovered fruit and fruit-slice counts
+- Combo milestones and match history
+- Wallet balances and the recent transaction ledger
+
+No server-side database or account system is used.
 
 ## Requirements
 
@@ -10,146 +177,27 @@ visual styles, canvas gameplay, progression, profiles, shop, and Fruitdex.
 - npm
 - A modern browser with Canvas and Web Audio support
 
-## Getting started
+## Getting Started
 
-From the `FRUITVERSE` project directory:
+Run the following commands from the project directory:
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Next.js (normally `http://localhost:3000`).
-Keep the development server running while using the app. If port 3000 is
-already occupied, use the URL printed by the new server or stop the existing
-server before starting another copy.
+Open the URL printed by Next.js, normally `http://localhost:3000`.
 
-## Production
+## Production Build
 
 ```powershell
 npm run build
 npm start
 ```
 
-The production server listens on port 3000 by default. Deploy the project to a
-host that supports Node.js and Next.js; serve it over HTTPS in production.
+The production server listens on port `3000` by default. HTTPS is recommended when deploying to a public host.
 
-## Project structure
-
-| Path | Responsibility |
-| --- | --- |
-| `app/layout.js` | Root document, metadata, and application-wide stylesheet |
-| `app/page.js` | Home route composition |
-| `app/game-ui.jsx` | React/JSX for the game screens, dashboards, and gameplay modals |
-| `app/game-runtime.jsx` | Client-only React lifecycle bridge for the game engine |
-| `app/game-engine.js` | Browser game engine, canvas rendering, input, audio, and level-map progression |
-| `app/wallet.mjs` | Random game rewards, capped diamond-fruit spawns, currency exchanges, shop pricing, and wallet ledger |
-| `app/progression.mjs` | Bonus-map milestones and sequential level unlock rules |
-| `app/rating.mjs` | Performance-based match ratings from score, accuracy, combos, misses, and completion |
-| `app/globals.css` | Application-wide styles and responsive game dashboards |
-| `public/worlds/` | Original illustrated SVG backdrops for the five worlds |
-| `app/legacy-game.js/route.js` | Compatibility route serving the app-local game engine |
-
-The original `index.html` has been removed. The React interface in
-`app/game-ui.jsx` is now the source of the page markup. Its IDs and data
-attributes are intentionally preserved because the game engine uses them to
-connect gameplay and screen controls.
-
-The app loads the browser-only engine from `app/game-runtime.jsx` after React
-has mounted the interface. The engine continues to use Canvas and the existing
-DOM hooks for real-time gameplay; this client-only boundary prevents browser
-APIs from running during server rendering.
-
-The standalone `css/style.css` and `js/game.js` files were migrated into the
-`app/` directory and removed. The app-local files are now the single source of
-truth, so styling and game-engine changes do not need to be duplicated.
-
-## Game data
-
-Player profiles, scores, inventory, settings, and discoveries are stored in the
-browser's `localStorage` under the `fruitverse_save_v2` key. No server-side
-database or account service is required.
-
-The main menu opens directly to the active-world map: the desktop navigation
-keeps coin and diamond balances visible, places Profile at the upper-right, and
-provides links for Home, Daily Challenge, Endless Challenge, World, Wallet,
-Shop, Fruitdex, Achievements, and Settings. Home shows only the active world's
-map. Each navigation link opens a full-page dashboard. On mobile, a
-touch-friendly hamburger drawer exposes all navigation options and closes after
-selection. Dashboards scroll independently and reflow for smaller screens.
-During mobile gameplay, the app requests fullscreen and landscape orientation
-where supported, hides navigation, and pauses behind a rotate-device prompt
-until the device is landscape when the browser cannot lock orientation.
-
-World 1's first level is unlocked for a new profile. The active-world map keeps
-its themed illustrated backdrop, winding path, and accessible level buttons,
-with completed, current, and locked states. The next world unlocks only after
-the current world's final regular level is cleared. The World dashboard opens
-on the active world's map and offers completed worlds as replay selections.
-Each of the five worlds contains 15 regular levels (75 total), with a bonus map
-after each set of 10 regular levels. Successful levels
-earn one to five stars based on score, accuracy, combo size, and remaining
-lives; better play earns more stars.
-
-Daily Blitz rotates among score-and-time objectives and can be completed once
-per UTC day. Its full-page dashboard reports the active objective, completion
-state, reward, and countdown to the next UTC reset. Endless Run has no timer or
-final level; its dashboard tracks the last-run score and a separate personal
-best. Settings for audio, particle detail, juice splashes, and gameplay
-callouts persist with the local profile. Profile dashboards include account
-switching, progress, and achievements.
-Fruitdex contains 16 fruit, including peaches and grapes; both can appear in
-their themed maps and are discovered by slicing them. Fruit slices, discovered
-fruit, completed combo sequences, the best combo, missed fruit, and counts for
-each reached combo milestone are stored per explorer profile. A combo chain
-counts once for each milestone when it first reaches that multiplier. Match
-ratings combine score, fruit accuracy, combo performance, special-fruit slices,
-missed fruit, and level completion; the current rating, best match rating, and
-recent rating history are saved with the profile.
-
-Each completed game awards a random 5–25 coins, whether won or lost; maps and
-level previews do not reveal the amount. A first-time bonus-map win awards
-30–45 coins, also below the 50-coin cap. Rare diamond fruit can appear in any
-map, at most twice in one game; bonus maps have a higher spawn chance, a
-four-fruit cap, and award two diamonds per sliced fruit. Diamonds are credited
-when the fruit is sliced and can be exchanged for coins
-using the listed in-game exchange packs. The wallet offers four diamond bundles
-(100, 250, 500, and 1,000 diamonds). Bundle selection requires confirmation;
-the demo prices are display labels only and no payment or payment-provider
-request occurs. Confirmed top-ups appear in the wallet transaction history.
-Shop coin prices are five times their catalog base price. Paid cosmetics can
-be bought with coins or diamonds; their diamond alternatives scale with the
-coin price at 8 coins per diamond, rounded up. Premium cosmetics cost around
-200 diamonds, while basic items cost less. Power-ups cost 3 diamonds each or
-their listed coin price. No shop item requires both currencies.
-
-Endless mode is a separate, untimed arena that cycles through every fruit and
-keeps its last and best scores apart from level records. Missed fruit does not
-cost lives there; bomb hits do. The Nova special fruit creates a short-range
-blast that slices nearby fruit but never bombs.
-
-The Profile dashboard focuses on explorer identity, rating, and match stats.
-Achievement progress remains in its dedicated dashboard.
-
-The level map uses numbered, Candy Crush-style nodes and reveals a level's
-target only after the player selects it. A bonus map unlocks after each set of
-10 regular levels; its map node is visibly distinct and its first-clear reward
-is granted only once. The existing themed illustrated map and winding route
-remain static, with accessible level buttons. Winning a level lets Continue
-start the next unlocked level directly. Stars depend on score, accuracy, combo quality, and remaining
-lives; match results show only the number of new fruits discovered, while fruit
-details remain in Fruitdex. Fruit slices also produce multicolour sprays and
-can trigger a short domino chain that explicitly skips bombs.
-
-All progression and wallet state is virtual and stored in browser
-`localStorage`; it has no cash value and is not tamper-resistant. The app does
-not process payments and does not generate developer revenue. A production
-real-money economy would require an authenticated server-side ledger, verified
-payment-provider webhooks, idempotent fulfillment, fraud controls, and
-applicable platform and legal review. Never treat a client-side demo purchase
-as evidence of payment.
-
-## Validation and maintenance
+## Testing
 
 ```powershell
 npm test
@@ -157,24 +205,29 @@ npm run build
 npm audit
 ```
 
-`npm test` uses Node's built-in test runner to check random reward bounds,
-bonus-map milestones and unlock rules, capped diamond-fruit spawn chances,
-gameplay-based level ratings, currency exchange and premium purchase
-affordability, top-up transaction history, legacy profile
-migration, diamond-only shop purchases, bomb-safe domino chains, responsive
-dashboard layout, dynamic rating calculations, map/sidebar integration, and
-the juice splash behavior.
+The test suite covers:
 
-When adding or changing game controls, preserve the DOM IDs and `data-*`
-attributes consumed by `app/game-engine.js`. Keep browser-only work inside the
-client runtime boundary, and validate both a production build and gameplay in a
-browser before release.
+- Bonus-map milestones and level unlock sequencing
+- Level stars and match ratings
+- Nova area-blast targeting
+- Domino chains and bomb exclusion
+- Wallet rewards and limits
+- Coin and diamond exchanges
+- Shop affordability and diamond-only purchases
+- Legacy profile migration
+- Dashboard and map integration
+- Fruit discovery and juice-splash behavior
+
+## Maintenance Notes
+
+- Keep browser-only gameplay code inside `app/game-engine.js` and the client runtime boundary.
+- Preserve DOM IDs and `data-*` attributes in `app/game-ui.jsx` because the engine reads them for controls and updates.
+- Run `npm test` and `npm run build` after changes to progression, wallet, special-fruit, or UI logic.
+- Test gameplay in a desktop browser and in a mobile landscape viewport.
 
 ## Troubleshooting
 
-- **Port is already in use:** open the existing app at the reported URL or stop
-  the old server before running `npm run dev` again.
-- **Changes do not appear:** restart the Next.js server after dependency or
-  configuration changes, then reload the browser.
-- **Game engine fails to start:** check the browser console and the terminal
-  running Next.js for the original error.
+- **Port 3000 is busy:** stop the existing server or use the alternate URL printed by Next.js.
+- **Changes do not appear:** restart `npm run dev` and reload the browser.
+- **The game engine does not start:** inspect the browser console and Next.js terminal output.
+- **Progress is missing:** verify that the browser allows `localStorage` and has not been reset or opened in private mode.
