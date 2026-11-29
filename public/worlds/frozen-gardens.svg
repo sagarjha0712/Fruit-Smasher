@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#082f49"/><stop offset=".52" stop-color="#0369a1"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#e0f2fe"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <radialGradient id="aurora"><stop stop-color="#a7f3d0" stop-opacity=".7"/><stop offset="1" stop-color="#a7f3d0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="850" cy="250" rx="680" ry="260" fill="url(#aurora)"/>
+  <path d="M0 570 220 310l180 210 235-315 255 355 185-260 230 280 185-210 210 230v300H0Z" fill="#164e63" opacity=".85"/>
+  <path d="m220 310 180 210 235-315 140 194-165-82-95 110-90-47-57 105zM890 560l185-260 230 280-130-94-92 75-88-72-45 82z" fill="url(#ice)"/>
+  <path d="M0 640q260-80 530 0t540-10 530 20v250H0Z" fill="#0c4a6e"/>
+  <path d="M0 760q300-65 630 0t970-10v150H0Z" fill="#082f49"/>
+  <g fill="#e0f2fe" opacity=".78"><path d="m320 675 40-105 40 105z"/><path d="m1330 720 34-88 34 88z"/><path d="m880 800 27-71 27 71z"/></g>
+  <g fill="#fff" opacity=".7"><circle cx="180" cy="170" r="4"/><circle cx="520" cy="240" r="3"/><circle cx="1200" cy="140" r="4"/><circle cx="1440" cy="360" r="3"/></g>
+</svg>
